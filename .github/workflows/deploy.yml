@@ -1,0 +1,20 @@
+
+name: Full Stack CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build and Deploy
+        run: |
+          docker compose -f compose.yaml up -d --build
+          docker compose -f compose.yaml ps
